@@ -2,9 +2,11 @@
 
 My Kyria layout (from [dchenex/zmk-config](https://github.com/dchenex/zmk-config)) ported to the Keychron Orca Echo: a 49-key split with a trackball and a left thumb wheel.
 
+**[View the layout →](https://dchenex.github.io/zmk-config-orca/)** (every layer plus an interactive combo map)
+
 - `config/orca_echo.keymap`: the ZMK keymap (layers QWERTY, Num, Nav, Mouse, plus the symbol/bracket/editing combos).
 - `docs/orca-echo-layers.md`: layer-by-layer text diagrams and what moved from the Kyria.
-- `docs/index.html`: visual layout page with every layer and an interactive combo map (open it in a browser).
+- `docs/index.html`: the source of the [layout page](https://dchenex.github.io/zmk-config-orca/).
 
 ## Before building
 
