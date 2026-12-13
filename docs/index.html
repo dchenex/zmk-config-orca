@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orca Echo layout</title>
+<meta name="claude:search" content="Keyboard layout diagrams for a 49-key split keyboard with a trackball, one drawing per layer: QWERTY, numbers, navigation and mouse. A photo of the stock keyboard sits beside the base layer for comparison. A combo map shows two-key shortcuts as badges between keys. Looks like a keymap viewer or keyboard layout editor printout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0d10);--ink:light-dark(#0e1013,#eef1f4);--mute:light-dark(#5a626c,#9aa3ad);
+--case:light-dark(#16191d,#1c2026);--cap:light-dark(#f6f6f3,#2b3038);--capink:light-dark(#111,#f2f4f6);
+--pass:light-dark(#2a2e34,#23272d);--passink:light-dark(#69717b,#5f6872);
+--mod:light-dark(#c9ced4,#454c56);--blue:#0a5cff;--coral:#ff4d2e;--line:light-dark(#e3e6ea,#262b31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--case);color:#f2f4f6}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:800;margin:0 0 4px}
+header p{margin:0;max-width:68ch;color:#c4cad1}
+.note{display:inline-block;margin-top:14px;padding:6px 12px;border:1.5px dashed var(--coral);border-radius:8px;color:#ffd9d1;font-size:15px}
+.scroll{overflow-x:auto;display:flex;gap:8px;flex-wrap:nowrap;padding-block:12px}
+nav.scroll{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+section{border-bottom:1px solid var(--line)}
+.how{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.board{overflow-x:auto}
+.board svg{display:block;width:100%;min-width:720px;height:auto}
+
+text{font-family:Figtree,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;color:var(--mute);font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:18px;border-radius:4px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute)}
+td b{font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;align-items:center}figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:12px;background:#fff}figcaption{color:var(--mute);font-size:15px;margin-top:8px;text-align:center}#cmpBoard svg{width:100%;height:auto;display:block}
+h3{font-size:22px;line-height:1.15;font-weight:800;margin:36px 0 4px}
+#comboBoard .key,#comboBoard .cb{transition:opacity .15s}
+#comboBoard.on .key,#comboBoard.on .cb{opacity:.28}
+#comboBoard.on .key.hit,#comboBoard.on .cb.hit{opacity:1}
+#comboBoard .key.hit rect:first-of-type{fill:#ffd2c8}
+#comboBoard .cb{cursor:pointer;outline:none}
+#comboBoard .cb.hit rect{stroke:#fff;stroke-width:3}
+.hint{margin:10px 0 0;font-weight:700;min-height:1.6em}
+@media(prefers-reduced-motion:reduce){#comboBoard .key,#comboBoard .cb{transition:none}}
+.tag{color:var(--coral);font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Orca Echo layout</h1>
+<p>Daniel's Kyria keymap moved to the Keychron Orca Echo: four layers (the Gallium layer is dropped), the same 3×6 alpha blocks, and the Kyria's ten thumb keys spread over the Orca's bottom row, inner keys and combos. Draft v1, 13 Dec 2026.</p>
+</div></header>
+<nav class="scroll" aria-label="Sections">
+<a href="#compare">Photo vs layout</a><a href="#qwerty">QWERTY</a><a href="#num">Num</a><a href="#nav">Nav</a><a href="#mouse">Mouse</a><a href="#combos">Combos</a>
+</nav>
+<section class="band" id="compare"><div class="wrap">
+<h2>Photo vs layout</h2>
+<p class="how">The global Orca Echo as sold, next to the base layer from this draft. Every key is in the same place; only what it does changes.</p>
+<div class="pair">
+<figure><img src="photo.jpg" alt="Photo of the Keychron Orca Echo global edition, two black split halves with a trackball on the right" width="810" height="300"><figcaption>Stock keycaps</figcaption></figure>
+<figure><div id="cmpBoard"></div><figcaption>This draft, layer 0</figcaption></figure>
+</div>
+<h3>Your Kyria, layer 0</h3>
+<p class="how">The layout this draft comes from (kyria_rev3.keymap). Keys with a coral outline are the 14 thumb and inner keys that had to find new homes on the Orca. PrtSc and Play/Lock sit on the two knobs: the left knob turned volume, the right one skipped tracks.</p>
+<div class="board" id="kyBoard"></div>
+</div></section>
+<main id="layers"></main>
+
+<section class="band" id="combos"><div class="wrap">
+<h2>Combos on the alpha keys</h2>
+<p class="how">Hover or tap a badge to light up its two keys, then press those keys together (after 250 ms of no typing). Badges between rows are vertical pairs; badges on a key's edge join the two keys either side of it. Positions are the same as on the Kyria; the old <b>&lt;&gt;</b> combo is removed, and U + O <b>( )</b> needs a longer pause (500 ms) before it.</p>
+<div class="board" id="comboBoard"></div>
+<p class="hint" id="comboHint" aria-live="polite">Hover or tap a badge to see its keys.</p>
+</div></section>
+
+
+<script>
+{
+const D='•'; // unused placeholder
+// 49 positions: geometry in key units
+const sL=[.4,.4,.15,0,.12,.22], sR=[.22,.12,0,.15,.4,.4], RX=9.6;
+const G=[];
+for(const [base,r] of [[0,0],[12,1],[24,2]]){
+  for(let c=0;c<6;c++) G[base+c]={x:c,y:r+sL[c]};
+  for(let c=0;c<6;c++) G[base+6+c+(r==2?2:0)]={x:RX+c,y:r+sR[c]};
+}
+G[30]={x:6,y:2.4}; G[31]={x:RX-1,y:2.4};
+for(let c=0;c<5;c++) G[38+c]={x:c,y:3.05+sL[c]};
+G[43]={x:5.15,y:3.3,rot:10};
+G[44]={x:RX+1,y:3.05+sR[1]};
+for(let c=2;c<6;c++) G[43+c]={x:RX+c,y:3.05+sR[c]};
+const W=RX+6, H=5.25, U=60, P=4;
+
+const MOD=new Set(['Ctrl','Alt','Win','RCtrl']);
+const LAY=new Set(['Nav','Num']);
+// Layers: label "tap~hold"; '' = passes through
+const L=[
+ {id:'qwerty',name:'Layer 0: QWERTY',how:'The base layer. The 3×6 blocks match the Kyria except Delete, which now sits where Nav was; Nav moved to the inner keys. The bottom row and inner keys take over the Kyria thumb keys. Trackball clicks come from the Mouse layer below. BT next switches to the next of the Orca’s 3 Bluetooth hosts; hold it for Caps Lock.',wheel:'Volume',
+  k:['Esc','Q','W','E','R','T','Y','U','I','O','P','Bksp','Tab','A','S','D','F','G','H','J','K','L',';',"'",
+     'Del*~⇧ Bksp','Z','X','C','V','B','Nav','Nav','N','M',',','.','/~\\','Enter',
+     'Num','PrtSc~Ctrl+PrtSc','Win','Alt','Ctrl','Space~Shift','Space~Ctrl','Alt','Win','BT next~Caps','Num'],
+  guess:[]},
+ {id:'num',name:'Layer 1: Num',how:'Hold either bottom corner key. A keypad on each hand; the left-hand = sits on Tab.',wheel:'Fast forward / rewind',
+  k:['NumLk','/','7','8','9','-','/','7','8','9','-','','=','*','4','5','6','+','*','4','5','6','+','=',
+     '','0','1','2','3','.','Bksp','','0','1','2','3','.','',
+     'Num','','','','','','','','','','Num'],held:[38,48],guess:[]},
+ {id:'nav',name:'Layer 2: Nav',how:'Hold either inner key (left next to B, right next to N). F-keys on the left (F1 and F2 give F11 and F12 when held), arrows on the right. Page, track and play/pause keys are new: the Kyria had page and track on its right knob.',wheel:'Brightness',
+  k:['','','F7','F8','F9','','PgUp','','PgDn','Prev','Play','Next','','','F4','F5','F6','','Home','↑','End','','','',
+     '','F10','F1~F11','F2~F12','F3','','Nav','Nav','←','↓','→','','','',
+     '','','','','','','','','','',''],held:[30,31],guess:[]},
+ {id:'mouse',name:'Layer 3: Mouse (new)',how:'Turns on by itself while the trackball moves, so the right home row becomes mouse buttons. It is the only place for mouse clicks, so it needs testing on the real board once Keychron publishes its ZMK files.',
+  k:['','','','','','','','','','','','','','','','','','','Back','Left click','Middle','Right click','Fwd','',
+     '','','','','','','','','','','','','','',
+     '','','','','','','','','','',''],guess:[]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fit(t,base){const n=[...t].length;return n<=3?base:n<=5?base*.8:n<=7?base*.66:base*.56}
+
+function caseShapes(){
+  // two case outlines, ball, wheel
+  const pad=.28;
+  const lw=7+pad*2, rw=7+pad*2;
+  return `<rect x="${(-pad)*U+P}" y="${(-pad)*U+P}" width="${(7.1+pad*2)*U}" height="${(H-.25+pad)*U}" rx="${.5*U}" fill="var(--case)"/>
+  <rect x="${(RX-1-pad)*U+P}" y="${(-pad)*U+P}" width="${(7+pad*2)*U}" height="${(H-.25+pad)*U}" rx="${.5*U}" fill="var(--case)"/>
+  <circle cx="${(RX+.15)*U+P}" cy="${4.05*U+P}" r="${.62*U}" fill="#8a1c14"/>
+  <circle cx="${(RX-.02)*U+P}" cy="${3.88*U+P}" r="${.2*U}" fill="#ffffff" opacity=".28"/>
+  <text x="${(RX+.15)*U+P}" y="${4.05*U+P+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd9d1">ball</text>`;
+}
+function wheel(label){
+  const x=6.32*U+P,y=3.5*U+P,w=.42*U,h=1.1*U,cx=x+w/2,cy=y+h/2;
+  return `<g transform="rotate(10 ${cx} ${cy})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="#3a4049"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<line x1="${x+5}" y1="${y+9+i*7.2}" x2="${x+w-5}" y2="${y+9+i*7.2}" stroke="#6b737d" stroke-width="2"/>`).join('')}</g>
+  <text x="${x+w}" y="${4.95*U+P}" text-anchor="end" font-size="14" font-weight="700" fill="#f2f4f6">Thumb wheel: ${esc(label||'nothing')}</text>`;
+}
+function key(i,lab,o){
+  const g=(o.G||G)[i],h=(g.h||1),w=1,cx=(g.x+.5)*U+P,cy=(g.y+h/2)*U+P;
+  const [tap,hold]=lab.split('~');
+  const held=o.held&&o.held.includes(i), guess=o.guess&&o.guess.includes(i);
+  let fill='var(--cap)',ink='var(--capink)';
+  const none=lab==='∅';
+  if(!lab||none){fill='var(--pass)';ink='var(--passink)'}
+  else if(held){fill='var(--blue)';ink='#fff'}
+  else if(LAY.has(tap)||(hold&&LAY.has(hold))&&false){fill='#d6e3ff';ink='#0a3fb0'}
+  else if(MOD.has(tap)){fill='var(--mod)';ink='var(--capink)'}
+  if(!held&&lab&&LAY.has(tap)){fill='#d6e3ff';ink='#0a3fb0'}
+  const rw=(w-.1)*U, rh=(h-.1)*U;
+  let s=`<g class="key" data-i="${i}" transform="rotate(${g.rot||0} ${cx} ${cy})"><rect x="${cx-rw/2}" y="${cy-rh/2}" width="${rw}" height="${rh}" rx="8" fill="${fill}"/>`;
+  if(guess) s+=`<rect x="${cx-rw/2-2}" y="${cy-rh/2-2}" width="${rw+4}" height="${rh+4}" rx="10" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  const t=none?'empty':lab?tap:'▽';
+  const fs=fit(t,lab&&!none?19:14);
+  const lines=t.includes(' ')&&[...t].length>6?t.split(' '):[t];
+  const ty=hold?cy-6:cy;
+  s+=lines.map((ln,j)=>`<text x="${cx}" y="${ty+fs*.36+(j-(lines.length-1)/2)*fs*1.05}" text-anchor="middle" font-size="${lines.length>1?fit(ln,15):fs}" font-weight="700" fill="${ink}">${esc(ln)}</text>`).join('');
+  if(hold) s+=`<text x="${cx}" y="${cy+rh/2-8}" text-anchor="middle" font-size="${fit(hold,12.5)}" font-weight="500" fill="${ink}" opacity=".8">${esc(hold)}</text>`;
+  return s+'</g>';
+}
+function board(o,extra=''){
+  return `<svg viewBox="0 0 ${W*U+P*2+40} ${H*U+P*2}" role="img" aria-label="${esc(o.name||'Keyboard')}">${caseShapes()}${o.wheel!==undefined?wheel(o.wheel):wheel('')}${o.k.map((l,i)=>key(i,l,o)).join('')}${extra}</svg>`;
+}
+const legend=`<div class="legend"><span><i class="sw" style="background:var(--blue)"></i>Held to reach this layer</span><span><i class="sw" style="background:#d6e3ff"></i>Layer key</span><span><i class="sw" style="background:var(--mod)"></i>Modifier</span><span><i class="sw" style="background:var(--pass)"></i>▽ passes through</span><span>Small text = on hold</span></div>`;
+
+document.getElementById('cmpBoard').innerHTML=board(L[0]);
+{
+ const K=[],KW=17.4,m=g=>({x:KW-1-g.x,y:g.y,h:g.h,rot:g.rot?-g.rot:0});
+ for(const [b,r] of [[0,0],[12,1],[24,2]]) for(let c=0;c<6;c++) K[b+c]={x:c,y:r+sL[c]};
+ K[30]={x:6.1,y:2.5};K[31]={x:7.1,y:2.8};
+ const th=[{x:2.4,y:3.45},{x:3.45,y:3.45},{x:4.5,y:3.55},{x:5.6,y:3.8,rot:12},{x:6.7,y:4.1,rot:24}];
+ th.forEach((g,j)=>K[40+j]=g);
+ for(const [b,r] of [[6,0],[18,1]]) for(let c=0;c<6;c++) K[b+c]=m(K[[0,12][r]+5-c]);
+ for(let c=0;c<6;c++) K[34+c]=m(K[29-c]);
+ K[32]=m(K[31]);K[33]=m(K[30]);
+ for(let j=0;j<5;j++) K[45+j]=m(K[44-j]);
+ const lab=['Esc','Q','W','E','R','T','Y','U','I','O','P','Bksp','Tab','A','S','D','F','G','H','J','K','L',';',"'",
+  'Nav','Z','X','C','V','B','Del*~⇧ Bksp','Enter','Caps','Gal','N','M',',','.','/~\\','Enter',
+  'PrtSc','Alt','Ctrl','Space~Shift','Num','Nav','Space~Num','RCtrl','RWin','Play~Lock'];
+ const moved=[30,31,32,33,40,41,42,43,44,45,46,47,48,49];
+ const o={G:K,guess:moved,k:lab};
+ const sh=`<path d="M${P} ${P-12} H${8.35*U+P} V${4.4*U+P} L${7.6*U+P} ${5.35*U+P} H${2.1*U+P} L${-.15*U+P} ${3.9*U+P} Z" fill="var(--case)" transform="translate(-6 0)"/>`;
+ const sh2=`<g transform="translate(${KW*U+2*P} 0) scale(-1 1)">${sh}</g>`;
+ const knob=i=>{const g=K[i];const cx=(g.x+.5)*U+P,cy=(g.y+.5)*U+P;return `<circle cx="${cx}" cy="${cy}" r="${.62*U}" fill="#3a4049"/>`};
+ let keys=lab.map((l,i)=>key(i,l,o)).join('');
+ document.getElementById('kyBoard').innerHTML=`<svg viewBox="-10 -14 ${KW*U+2*P+20} ${5.5*U+P+14}" role="img" aria-label="Kyria layer 0">${sh}${sh2}${knob(40)}${knob(49)}${keys}</svg>`;
+}
+document.getElementById('layers').innerHTML=L.map(o=>`<section class="band" id="${o.id}"><div class="wrap"><h2>${esc(o.name)}</h2><p class="how">${esc(o.how)}</p><div class="board">${board(o)}</div>${o.id==='qwerty'?legend:''}</div></section>`).join('');
+
+// Combo badges: [a,b,label,edge] edge: 'mid' between, 'top'/'bot' of middle key
+const C=[[0,12,'`'],[1,13,'!'],[2,14,'@'],[3,15,'#'],[4,16,'$'],[5,17,'%'],[6,18,'^'],[7,19,'&'],[8,20,'*'],[9,21,'_'],[10,22,'-'],[11,23,'^⌫'],
+ [7,8,'('],[8,9,')'],[7,9,'( )','top'],[19,20,'['],[20,21,']'],[19,21,'[ ]','bot'],
+ [33,34,'{'],[34,35,'}'],[33,35,'{ }','bot'],
+ [25,26,'Undo'],[26,27,'Cut'],[27,28,'Copy'],[28,29,'Paste'],[16,28,'⊞V'],
+ [18,19,'*…*'],[18,20,'Sel','bot']];
+function badge([a,b,t,edge,isNew]){
+  const A=G[a],B=G[b];let x=(A.x+B.x)/2+.5,y=(A.y+B.y)/2+.5;
+  if(edge==='top')y=Math.min(A.y,B.y)+.02;
+  if(edge==='bot')y=Math.max(A.y,B.y)+.98;
+  const w=Math.max(26,[...t].length*7.6+12),cx=x*U+P,cy=y*U+P;
+  return `<g class="cb" data-a="${a}" data-b="${b}" data-t="${esc(t)}" tabindex="0" role="button" aria-label="Combo ${esc(t)}"><rect x="${cx-w/2}" y="${cy-10}" width="${w}" height="20" rx="10" fill="${isNew?'#fff':'var(--coral)'}" stroke="var(--coral)" stroke-width="2" ${isNew?'stroke-dasharray="5 3"':''}/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${isNew?'#c2280d':'#fff'}">${esc(t)}</text></g>`;
+}
+const base=L[0];
+document.getElementById('comboBoard').innerHTML=board({k:base.k.map(l=>l.split('~')[0]),wheel:'Volume',guess:[],name:'Combo map'},C.map(badge).join(''))
+ +`<div class="legend"><span><i class="sw" style="background:var(--coral);border-radius:9px"></i>Combo, same keys as the Kyria</span><span>( ) [ ] { } type the pair and put the cursor inside. *…* wraps the line in asterisks (H+J), Sel selects the line (H+K), ^⌫ deletes a word, ⊞V opens clipboard history.</span></div>`;
+{
+ const cbx=document.getElementById('comboBoard'),hint=document.getElementById('comboHint');
+ const keyName=i=>(base.k[i]||'').split('~')[0];
+ const clear=()=>{cbx.classList.remove('on');cbx.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));hint.textContent='Hover or tap a badge to see its keys.'};
+ const show=g=>{clear();const a=g.dataset.a,b=g.dataset.b;cbx.classList.add('on');g.classList.add('hit');
+  cbx.querySelectorAll(`.key[data-i="${a}"],.key[data-i="${b}"]`).forEach(k=>k.classList.add('hit'));
+  hint.textContent=`${keyName(+a)} + ${keyName(+b)} → ${g.dataset.t}`};
+ const showKey=k=>{clear();const i=k.dataset.i;const bs=[...cbx.querySelectorAll('.cb')].filter(g=>g.dataset.a===i||g.dataset.b===i);if(!bs.length)return;
+  cbx.classList.add('on');k.classList.add('hit');bs.forEach(g=>g.classList.add('hit'));
+  hint.textContent=`${keyName(+i)} is in ${bs.length} combo${bs.length>1?'s':''}: ${bs.map(g=>g.dataset.t).join('  ')}`};
+ cbx.addEventListener('pointerover',e=>{const g=e.target.closest('.cb');if(g)return show(g);const k=e.target.closest('.key');if(k)showKey(k)});
+ cbx.addEventListener('pointerleave',clear);
+ cbx.addEventListener('focusin',e=>{const g=e.target.closest('.cb');if(g)show(g)});
+ cbx.addEventListener('focusout',clear);
+ cbx.addEventListener('click',e=>{const g=e.target.closest('.cb');if(g){show(g);return}const k=e.target.closest('.key');if(k)showKey(k);else clear()});
+}
+
+}
+</script>
+</body>
+</html>
